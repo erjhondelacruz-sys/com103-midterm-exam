@@ -1,0 +1,67 @@
+# Intramurals Tracker Program
+section_name = input("Class section: ")
+coordinator_name = input("Coordinator name: ")
+
+sports = ["Basketball", "Volleyball", "Badminton", "Chess", "Table Tennis"]
+categories = ["Team", "Team", "Individual", "Individual", "Individual"]
+
+print("\n==========================================")
+print("   INTRAMURALS -- SPORTS EVENTS")
+print("==========================================")
+for i in range(len(sports)):
+    print(f" {i+1}. {sports[i]:<13} [{categories[i]}]")
+print("==========================================")
+
+total_points = 0
+games = []
+
+for i in range(4):
+    print(f"\n--- GAME {i+1} ---")
+    sport_num = int(input("Sport number (0 to skip): "))
+
+    if sport_num == 0:
+        continue
+
+    if 1 <= sport_num <= 5:
+        opponent = input("Opposing section: ")
+        result = input("Result (W/L): ").upper()
+
+        if result == "W":
+            points = 3
+            result_text = "WIN"
+        else:
+            points = 0
+            result_text = "LOSS"
+
+        total_points += points
+
+        games.append({
+            "sport": sports[sport_num - 1],
+            "category": categories[sport_num - 1],
+            "opponent": opponent,
+            "result": result_text,
+            "points": points
+        })
+
+if total_points >= 9:
+    standing = "GOLD CONTENDER"
+elif total_points >= 6:
+    standing = "SILVER PUSH"
+else:
+    standing = "KEEP FIGHTING!"
+
+print("\n=============================================")
+print(f"     {section_name} -- GAME RESULTS BOARD")
+print("=============================================")
+print(f"Coordinator : {coordinator_name}")
+print("---------------------------------------------")
+
+for i in range(len(games)):
+    game = games[i]
+    print(f"[{i+1}] {game['sport']:<11} [{game['category']}]")
+    print(f"    vs {game['opponent']}  |  Result: {game['result']}  |  Points: {game['points']}\n")
+
+print("---------------------------------------------")
+print(f"Total Points   : {total_points}")
+print(f"Standing       : {standing}")
+print("=============================================")
